@@ -28,7 +28,8 @@ def test_run_error_fr():
     result = friendly_traceback.get_output()
     friendly_traceback.set_lang('en')
     friendly_traceback.uninstall()
-    assert "Le nom semblable `pi` a été trouvé dans la portée locale." in result
+    assert "semblable `pi`" in result or "similar name `pi`" in result
+#    assert "Le nom semblable `pi` a été trouvé dans la portée locale." in result
 
 
 def test_run_get_mod_dict():

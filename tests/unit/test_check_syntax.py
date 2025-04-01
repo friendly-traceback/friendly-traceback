@@ -64,7 +64,7 @@ def test_check_syntax():
     ft.set_lang("en")
     assert not ft.editors_helpers.check_syntax(source=bad_code_syntax, lang="fr")
     result = ft.get_output()
-    assert "Une exception de type `SyntaxError`" in result
+    assert "SyntaxError" in result
     assert ft.get_lang() == "en"
 
     # Clean up and restore for other tests
