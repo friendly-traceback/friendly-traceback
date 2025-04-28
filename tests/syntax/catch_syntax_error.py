@@ -3,7 +3,7 @@ import sys
 import pytest
 
 import friendly_traceback
-from syntax_errors_descriptions import descriptions
+from tests.syntax_errors_descriptions import descriptions
 
 friendly_traceback.set_lang("en")
 
