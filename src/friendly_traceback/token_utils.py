@@ -293,7 +293,8 @@ def tokenize(source):
             tokens.append(token)
     except IndentationError as e:
         try:
-            _ignore, linenumber, col, line = e.args[1]
+            # Python 3.14+ expanded IndentationError.args[1] from 4 to 6 elements.
+            _ignore, linenumber, col, line, *_ = e.args[1]
             type_ = py_tokenize.NAME  # Not really relevant what we set here
             # except that ERRORTOKEN would cause problems later on.
             start = (linenumber, col)
