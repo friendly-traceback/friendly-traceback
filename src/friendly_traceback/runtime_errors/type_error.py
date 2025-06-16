@@ -861,8 +861,9 @@ def indices_must_be_integers_or_slices(message, tb_data):
 
 @parser._add
 def slice_indices_must_be_integers_or_none(message, _tb_data):
-    if message != (
-        "slice indices must be integers or None or have an __index__ method"
+    if message not in (
+        "slice indices must be integers or None or have an __index__ method",
+        "slice indices must be integers or have an __index__ method",
     ):
         return {}
 

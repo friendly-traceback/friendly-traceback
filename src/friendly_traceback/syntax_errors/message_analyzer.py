@@ -806,7 +806,9 @@ def continue_outside_loop(message: str = "", _statement=None):
 
 @add_python_message
 def duplicate_argument_in_function_definition(message: str = "", statement=None):
-    if "duplicate argument" in message and "function definition" in message:
+    if (
+        "duplicate argument" in message or "duplicate parameter" in message
+    ) and "function definition" in message:
         name = message.split("'")[1]
         cause = _(
             "You have defined a function repeating the argument\n\n"
@@ -1460,7 +1462,10 @@ def mismatched_parenthesis(message: str = "", statement=None):
 @add_python_message
 def named_arguments_must_follow_bare_star(message: str = "", _statement=None):
     # TODO: revise this as it can be greatly improved
-    if message != "named arguments must follow bare *":
+    if message not in (
+        "named arguments must follow bare *",
+        "named parameters must follow bare *",
+    ):
         return {}
 
     hint = _("Did you forget something after `*`?\n")
@@ -2070,7 +2075,10 @@ def assign_to_others(message: str = "", _statement=None):
 @add_python_message
 def arguments_cannot_follow_var(message: str = "", statement=None):
     # new message for Python 3.11
-    if "arguments cannot follow var-keyword argument" not in message:
+    if (
+        "arguments cannot follow var-keyword argument" not in message
+        and "parameters cannot follow var-keyword parameter" not in message
+    ):
         return {}
     return error_in_def.analyze_def_statement(statement)
 
@@ -2086,7 +2094,10 @@ def slash_must_be_ahead(message: str = "", statement=None):
 @add_python_message
 def star_may_appear_only_once(message: str = "", statement=None):
     # new message for Python 3.11
-    if "* argument may appear only once" not in message:
+    if (
+        "* argument may appear only once" not in message
+        and "* may appear only once" not in message
+    ):
         return {}
     return error_in_def.analyze_def_statement(statement)
 

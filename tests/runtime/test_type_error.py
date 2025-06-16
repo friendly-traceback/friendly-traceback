@@ -757,8 +757,10 @@ def test_Slice_indices_must_be_integers_or_None():
 
     assert (
         "TypeError: slice indices must be integers or None "
-        "or have an __index__ method"
-    ) in result
+        "or have an __index__ method" in result
+        or "TypeError: slice indices must be integers "
+        "or have an __index__ method" in result
+    )
     if friendly_traceback.get_lang() == "en":
         assert "When using a slice to extract a range of elements" in result
     if friendly_traceback._writing_docs:
