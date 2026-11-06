@@ -2141,7 +2141,7 @@ def invalid_non_printable_character(message: str = "", statement=None):
 @add_python_message
 def import_from(message: str = "", statement=None):
     # new message for Python 3.12
-    if message != "Did you mean to use 'from friendly_traceback.. import ...' instead?":
+    if "Did you mean to use 'from " not in message or "import ...' instead" not in message:
         return {}
     for token in statement.tokens:
         if token == "from":
