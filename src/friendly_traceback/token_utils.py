@@ -25,8 +25,8 @@ from friendly_traceback import debug_helper
 _token_format = "type={type}  string={string}  start={start}  end={end}  line={line}"
 
 UNCLOSED = -9
-assert UNCLOSED not in py_tokenize.tok_name
-py_tokenize.tok_name[UNCLOSED] = "UNCLOSED_STRING"
+token_name = py_tokenize.tok_name.setdefault(UNCLOSED, "UNCLOSED_STRING")
+assert token_name == "UNCLOSED_STRING"
 
 
 class Token:
@@ -293,7 +293,8 @@ def tokenize(source):
             tokens.append(token)
     except IndentationError as e:
         try:
-            _ignore, linenumber, col, line = e.args[1]
+            # Python 3.14+ expanded IndentationError.args[1] from 4 to 6 elements.
+            _ignore, linenumber, col, line, *_ = e.args[1]
             type_ = py_tokenize.NAME  # Not really relevant what we set here
             # except that ERRORTOKEN would cause problems later on.
             start = (linenumber, col)

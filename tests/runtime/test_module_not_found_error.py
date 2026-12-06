@@ -1,6 +1,6 @@
 import sys
 import friendly_traceback
-
+import tkinter
 
 def test_Standard_library_module():
     try:

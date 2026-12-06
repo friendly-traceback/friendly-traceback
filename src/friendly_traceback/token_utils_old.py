@@ -25,8 +25,8 @@ from friendly_traceback import debug_helper
 _token_format = "type={type}  string={string}  start={start}  end={end}  line={line}"
 
 UNCLOSED = -9
-assert UNCLOSED not in py_tokenize.tok_name
-py_tokenize.tok_name[UNCLOSED] = "UNCLOSED_STRING"
+token_name = py_tokenize.tok_name.setdefault(UNCLOSED, "UNCLOSED_STRING")
+assert token_name == "UNCLOSED_STRING"
 
 
 class Token:

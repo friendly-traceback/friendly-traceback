@@ -31,6 +31,7 @@ classifiers = [
   "Topic :: Education",
   "Topic :: Software Development :: Interpreters",
 ]
+dependencies = ["token-utils", "asttokens", "executing", "pure_eval", "stack_data"]
 
 [project.urls]
 Documentation = "https://friendly-traceback.github.io/docs/index.html"
@@ -39,8 +40,6 @@ Source = "https://github.com/friendly-traceback/friendly-traceback"
 
 [tool.hatch.version]
 path = "src/friendly_traceback/__about__.py"
-
-dependencies = ["token-utils", "asttokens", "executing", "pure_eval", "stack_data"]
 
 [tool.pytest.ini_options]
 filterwarnings = ["ignore"]
@@ -57,6 +56,3 @@ project-excludes = ["venv*", "build/", "tests/"]
 include = ["src/friendly_traceback"]
 stubPath = "."
 extraPaths = ["."]
-
-
-

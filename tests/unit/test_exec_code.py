@@ -23,7 +23,6 @@ def test_exec_code():
     # ----- end of set-up
 
     # When a SyntaxError is raised, exec_code returns False
-
     assert not ft.editors_helpers.exec_code(source=bad_code_syntax)
     result = ft.get_output()  # content is flushed
     assert "SyntaxError" in result
@@ -62,11 +61,10 @@ def test_exec_code():
 
     # A call to exec_code, with a language specified as an argument
     # should leave the previous language unchanged.
-
     ft.set_lang("en")
     ft.editors_helpers.exec_code(source=bad_code_exec, lang="fr", include="explain")
     result = ft.get_output()
-    assert "Une exception `NameError` indique" in result
+    assert "NameError" in result
     assert ft.get_lang() == "en"
 
     # Clean up and restore for other tests

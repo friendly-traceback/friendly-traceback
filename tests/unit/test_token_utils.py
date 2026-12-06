@@ -1,7 +1,14 @@
-from friendly_traceback import token_utils_old
+import tokenize
+
+from friendly_traceback import token_utils, token_utils_old
 
 # Note: most of the tests involving untokenize have
 # been adapted from https://github.com/myint/untokenize
+
+
+def test_unclosed_token_registration_is_idempotent():
+    assert token_utils.UNCLOSED == token_utils_old.UNCLOSED
+    assert tokenize.tok_name[token_utils.UNCLOSED] == "UNCLOSED_STRING"
 
 
 def check(source):

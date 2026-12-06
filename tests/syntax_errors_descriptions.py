@@ -1182,3 +1182,6 @@ if sys.version_info >= (3, 12):
         title: "unterminated string literal",
     }
     del descriptions["f_string_with_backslash"]  # not a syntax error for Python 3.12
+
+if sys.version_info >= (3, 15):
+    del descriptions["iteration_unpacking_in_comprehension"]  # not a syntax error for Python 3.15
