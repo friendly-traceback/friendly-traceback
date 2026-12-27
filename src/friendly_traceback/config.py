@@ -224,10 +224,12 @@ class State:
         but the session settings is restored afterwards.
         """
 
-        if etype.__name__ == "SystemExit":  # pragma: no cover
-            raise SystemExit(str(value))
-        if etype.__name__ == "KeyboardInterrupt":  # pragma: no cover
-            raise KeyboardInterrupt(str(value))
+        if isinstance(etype, type) and issubclass(
+            etype, (SystemExit, KeyboardInterrupt)
+        ):
+            if isinstance(value, etype):
+                raise value
+            raise etype() if value is None else etype(value)
 
         info = self.get_traceback_info(etype, value, tb)
         if not info:
