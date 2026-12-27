@@ -199,10 +199,16 @@ def test_subprocess_direct_exception_hook_keyboard_interrupt():
     ],
 )
 def test_subprocess_installed_system_exit(exit_stmt, expected_rc, expected_stderr):
+    # Python normally bypasses sys.excepthook for SystemExit. Forward it as
+    # an embedding application would, using the hook registered by install().
     code = (
         "import sys, friendly_traceback\n"
         "friendly_traceback.install()\n"
-        f"{exit_stmt}\n"
+        "assert sys.excepthook == friendly_traceback.session.exception_hook\n"
+        "try:\n"
+        f"    {exit_stmt}\n"
+        "except SystemExit:\n"
+        "    sys.excepthook(*sys.exc_info())\n"
     )
     proc = subprocess.run(
         [sys.executable, "-c", code],
